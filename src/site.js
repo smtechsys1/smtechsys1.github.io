@@ -31,7 +31,7 @@ case 'support':html=`<h2>개발 및 제작 문의</h2><p>제품 용도, 예상 �
 }
 app.innerHTML=`<header class="wrap">${logo}<nav>${Object.entries(pages).map(([id,title])=>`<a href="/${id}/" ${id===page?'aria-current="page"':''}>${title}</a>`).join('')}</nav><div class="row"><a class="primary" href="/support/">문의하기</a><button class="mobile" aria-label="메뉴" onclick="$('nav').classList.toggle('open')">${icon('menu')}</button></div></header>
 ${page?`<div class="mast"><div class="wrap"><a href="/">홈</a>　/　${pages[page]}<h1>${pages[page]}</h1></div></div><main class="wrap inner">${html}</main>`:`<div class="hero"></div><section class="wrap"><div class="eyebrow">BUSINESS</div><div class="row between"><h2>주요 사업분야</h2><a class="btn" href="/services/">사업분야 전체보기</a></div><div class="grid services">${visible(3).slice(0,3).map((v,i)=>`<button onclick="goHome('services','?item=${data[3].indexOf(v)}')">${icon(['chip','factory','file'][i])}<div><h3>${esc(v.title)}</h3><p>${esc(v.desc)}</p></div></button>`).join('')}</div></section>`}
-<footer><div class="wrap"><h3>${esc(x.title)}</h3><p>${esc(x.addr)}<br>${esc(x.phone)}　${esc(x.email)}</p><small>© ${esc(x.title)}　<a href="/admin/">직원용 관리</a></small></div></footer>`
+<footer><div class="wrap"><h3>${esc(x.title)}</h3><p>${esc(x.addr)}<br>${esc(x.phone)}　${esc(x.email)}</p><small>© ${esc(x.title)}　</small></div></footer>`
 if(!page)banner(Number(params.get('banner'))||0)
 if(page==='products')products()
 const t=page==='products'?0:page==='services'?3:-1,i=Number(params.get('item'))
