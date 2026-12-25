@@ -1,0 +1,9 @@
+{
+  "title": "게임용 앰프",
+  "desc": "게임기용 오디오 앰프 개발과 양산을 지원합니다.",
+  "img": "/uploads/images/image61.png",
+  "cat": "음향장비",
+  "show": true,
+  "order": 60,
+  "top": false
+}

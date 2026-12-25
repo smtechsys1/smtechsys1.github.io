@@ -1,0 +1,9 @@
+{
+  "title": "3D ToF 재실감지 시스템",
+  "desc": "공간을 격자로 나누고 각 영역의 거리 변화를 측정해 재실 여부를 감지합니다.",
+  "img": "/uploads/images/image36.png",
+  "cat": "재실감지",
+  "show": true,
+  "order": 10,
+  "top": false
+}

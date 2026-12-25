@@ -1,0 +1,9 @@
+{
+  "title": "차량용 SBR 제어기",
+  "desc": "대형 버스와 트럭의 시트에 적용하는 1채널 및 2채널 착석 감지 제어기입니다.",
+  "img": "/uploads/images/image46.png",
+  "cat": "차량용 전장",
+  "show": true,
+  "order": 20,
+  "top": false
+}

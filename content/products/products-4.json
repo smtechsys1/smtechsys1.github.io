@@ -1,0 +1,9 @@
+{
+  "title": "다단폴 무선 제어 시스템",
+  "desc": "블루투스로 다단폴의 상승과 하강을 제어합니다.",
+  "img": "/uploads/images/image54.png",
+  "cat": "산업용 제어",
+  "show": true,
+  "order": 40,
+  "top": false
+}

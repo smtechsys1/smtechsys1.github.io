@@ -1,0 +1,10 @@
+{
+  "name": "smtechsys-website",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test.mjs",
+    "check:hosts": "node check-hosts.mjs"
+  },
+  "engines": { "node": ">=22" }
+}
