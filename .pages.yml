@@ -1,0 +1,432 @@
+media:
+- name: images
+  label: 사진
+  input: uploads/images
+  output: /uploads/images
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+- name: docs
+  label: 자료실 PDF
+  input: uploads/docs
+  output: /uploads/docs
+  extensions:
+  - pdf
+content:
+- name: products
+  label: 제품관리
+  type: collection
+  path: content/products
+  format: json
+  fields:
+  - name: title
+    label: 제품명
+    type: string
+    required: true
+  - name: cat
+    label: 제품 분류
+    type: select
+    required: true
+    options:
+      values:
+      - 재실감지
+      - 차량용 전장
+      - 산업용 제어
+      - 음향장비
+      - 기타
+  - name: desc
+    label: 설명
+    type: text
+    required: true
+  - name: spec
+    label: 제품 사양
+    type: text
+  - name: top
+    label: 목록 상단에 표시
+    type: boolean
+    default: false
+  - name: img
+    label: 대표 사진
+    type: image
+    options:
+      media: images
+  - name: pdf
+    label: PDF 파일
+    type: file
+    options:
+      media: docs
+    required: false
+  - name: order
+    label: 표시 순서
+    type: number
+    default: 100
+    description: 작은 숫자부터 표시합니다.
+  - name: show
+    label: 홈페이지에 공개
+    type: boolean
+    default: false
+    description: 켜고 저장하면 배포 후 고객에게 보입니다.
+  filename: '{year}-{month}-{day}-{primary}.json'
+  view:
+    primary: title
+    fields:
+    - title
+    - show
+    - order
+  operations:
+    rename: false
+    delete: true
+- name: banners
+  label: 메인배너
+  type: collection
+  path: content/banners
+  format: json
+  fields:
+  - name: title
+    label: 메인 문구
+    type: text
+    required: true
+  - name: desc
+    label: 설명
+    type: text
+    required: true
+  - name: img
+    label: 대표 사진
+    type: image
+    options:
+      media: images
+  - name: order
+    label: 표시 순서
+    type: number
+    default: 100
+    description: 작은 숫자부터 표시합니다.
+  - name: show
+    label: 홈페이지에 공개
+    type: boolean
+    default: false
+    description: 켜고 저장하면 배포 후 고객에게 보입니다.
+  filename: '{year}-{month}-{day}-{primary}.json'
+  view:
+    primary: title
+    fields:
+    - title
+    - show
+    - order
+  operations:
+    rename: false
+    delete: false
+- name: company
+  label: 회사정보
+  type: file
+  path: content/company/info.json
+  format: json
+  fields:
+  - name: title
+    label: 회사명
+    type: string
+    required: true
+  - name: desc
+    label: 설명
+    type: text
+    required: true
+  - name: phone
+    label: 대표 전화
+    type: string
+    required: true
+  - name: email
+    label: 문의 이메일
+    type: string
+    required: true
+  - name: addr
+    label: 주소
+    type: string
+    required: true
+  - name: img
+    label: 대표 사진
+    type: image
+    options:
+      media: images
+  operations:
+    delete: false
+    create: false
+- name: services
+  label: 사업분야
+  type: collection
+  path: content/services
+  format: json
+  fields:
+  - name: title
+    label: 사업명
+    type: string
+    required: true
+  - name: desc
+    label: 설명
+    type: text
+    required: true
+  - name: img
+    label: 대표 사진
+    type: image
+    options:
+      media: images
+  - name: order
+    label: 표시 순서
+    type: number
+    default: 100
+    description: 작은 숫자부터 표시합니다.
+  - name: show
+    label: 홈페이지에 공개
+    type: boolean
+    default: false
+    description: 켜고 저장하면 배포 후 고객에게 보입니다.
+  filename: '{year}-{month}-{day}-{primary}.json'
+  view:
+    primary: title
+    fields:
+    - title
+    - show
+    - order
+  operations:
+    rename: false
+    delete: true
+- name: projects
+  label: 사업실적
+  type: collection
+  path: content/projects
+  format: json
+  fields:
+  - name: title
+    label: 사업명
+    type: string
+    required: true
+  - name: desc
+    label: 설명
+    type: text
+    required: true
+  - name: img
+    label: 대표 사진
+    type: image
+    options:
+      media: images
+  - name: order
+    label: 표시 순서
+    type: number
+    default: 100
+    description: 작은 숫자부터 표시합니다.
+  - name: show
+    label: 홈페이지에 공개
+    type: boolean
+    default: false
+    description: 켜고 저장하면 배포 후 고객에게 보입니다.
+  filename: '{year}-{month}-{day}-{primary}.json'
+  view:
+    primary: title
+    fields:
+    - title
+    - show
+    - order
+  operations:
+    rename: false
+    delete: true
+- name: history
+  label: 회사연혁
+  type: collection
+  path: content/history
+  format: json
+  fields:
+  - name: title
+    label: 연도
+    type: string
+    required: true
+  - name: desc
+    label: 설명
+    type: text
+    required: true
+  - name: img
+    label: 대표 사진
+    type: image
+    options:
+      media: images
+  - name: order
+    label: 표시 순서
+    type: number
+    default: 100
+    description: 작은 숫자부터 표시합니다.
+  - name: show
+    label: 홈페이지에 공개
+    type: boolean
+    default: false
+    description: 켜고 저장하면 배포 후 고객에게 보입니다.
+  filename: '{year}-{month}-{day}-{primary}.json'
+  view:
+    primary: title
+    fields:
+    - title
+    - show
+    - order
+  operations:
+    rename: false
+    delete: true
+- name: certificates
+  label: 특허·인증
+  type: collection
+  path: content/certificates
+  format: json
+  fields:
+  - name: title
+    label: 특허 또는 인증명
+    type: string
+    required: true
+  - name: desc
+    label: 설명
+    type: text
+    required: true
+  - name: img
+    label: 대표 사진
+    type: image
+    options:
+      media: images
+  - name: order
+    label: 표시 순서
+    type: number
+    default: 100
+    description: 작은 숫자부터 표시합니다.
+  - name: show
+    label: 홈페이지에 공개
+    type: boolean
+    default: false
+    description: 켜고 저장하면 배포 후 고객에게 보입니다.
+  filename: '{year}-{month}-{day}-{primary}.json'
+  view:
+    primary: title
+    fields:
+    - title
+    - show
+    - order
+  operations:
+    rename: false
+    delete: true
+- name: news
+  label: 공지사항
+  type: collection
+  path: content/news
+  format: json
+  fields:
+  - name: title
+    label: 제목
+    type: string
+    required: true
+  - name: desc
+    label: 본문
+    type: text
+    required: true
+  - name: img
+    label: 대표 사진
+    type: image
+    options:
+      media: images
+  - name: order
+    label: 표시 순서
+    type: number
+    default: 100
+    description: 작은 숫자부터 표시합니다.
+  - name: show
+    label: 홈페이지에 공개
+    type: boolean
+    default: false
+    description: 켜고 저장하면 배포 후 고객에게 보입니다.
+  filename: '{year}-{month}-{day}-{primary}.json'
+  view:
+    primary: title
+    fields:
+    - title
+    - show
+    - order
+  operations:
+    rename: false
+    delete: true
+- name: downloads
+  label: 자료실
+  type: collection
+  path: content/downloads
+  format: json
+  fields:
+  - name: title
+    label: 자료명
+    type: string
+    required: true
+  - name: desc
+    label: 설명
+    type: text
+    required: true
+  - name: img
+    label: 대표 사진
+    type: image
+    options:
+      media: images
+  - name: pdf
+    label: PDF 파일
+    type: file
+    options:
+      media: docs
+    required: true
+  - name: order
+    label: 표시 순서
+    type: number
+    default: 100
+    description: 작은 숫자부터 표시합니다.
+  - name: show
+    label: 홈페이지에 공개
+    type: boolean
+    default: false
+    description: 켜고 저장하면 배포 후 고객에게 보입니다.
+  filename: '{year}-{month}-{day}-{primary}.json'
+  view:
+    primary: title
+    fields:
+    - title
+    - show
+    - order
+  operations:
+    rename: false
+    delete: true
+- name: partners
+  label: 협력사
+  type: collection
+  path: content/partners
+  format: json
+  fields:
+  - name: title
+    label: 협력사명
+    type: string
+    required: true
+  - name: desc
+    label: 설명
+    type: text
+    required: true
+  - name: img
+    label: 대표 사진
+    type: image
+    options:
+      media: images
+  - name: order
+    label: 표시 순서
+    type: number
+    default: 100
+    description: 작은 숫자부터 표시합니다.
+  - name: show
+    label: 홈페이지에 공개
+    type: boolean
+    default: false
+    description: 켜고 저장하면 배포 후 고객에게 보입니다.
+  filename: '{year}-{month}-{day}-{primary}.json'
+  view:
+    primary: title
+    fields:
+    - title
+    - show
+    - order
+  operations:
+    rename: false
+    delete: true
