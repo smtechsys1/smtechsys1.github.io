@@ -1,0 +1,10 @@
+{
+  "name": "수만테크",
+  "headline": "전자제어 시스템 개발 및 양산",
+  "color": "블루",
+  "auto": false,
+  "seconds": 6,
+  "contact": true,
+  "button": "문의하기",
+  "business": true
+}

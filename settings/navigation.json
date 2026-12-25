@@ -1,0 +1,32 @@
+[
+  {
+    "target": "회사소개",
+    "label": "회사소개",
+    "order": 10,
+    "show": true
+  },
+  {
+    "target": "사업분야",
+    "label": "사업분야",
+    "order": 20,
+    "show": true
+  },
+  {
+    "target": "제품소개",
+    "label": "제품소개",
+    "order": 30,
+    "show": true
+  },
+  {
+    "target": "기술 및 실적",
+    "label": "기술 및 실적",
+    "order": 40,
+    "show": true
+  },
+  {
+    "target": "고객지원",
+    "label": "고객지원",
+    "order": 50,
+    "show": true
+  }
+]

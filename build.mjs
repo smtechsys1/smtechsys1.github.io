@@ -4,6 +4,7 @@ import vm from 'node:vm'
 import {fileURLToPath} from 'node:url'
 process.chdir(path.dirname(fileURLToPath(import.meta.url)))
 
+import {preferences} from './src/preferences.mjs'
 const out='dist'
 const read=f=>fs.readFileSync(f,'utf8')
 function write(f,body){
@@ -24,7 +25,7 @@ function media(value,pdf=false){
 }
 const data=groups.map(group=>{
  const dir='content/'+group
- return fs.readdirSync(dir).filter(n=>n.endsWith('.json')).sort().flatMap(name=>{
+ return (fs.existsSync(dir)?fs.readdirSync(dir):[]).filter(n=>n.endsWith('.json')).sort().flatMap(name=>{
   const file=dir+'/'+name,x=JSON.parse(read(file))
   if(group!=='company'&&x.show!==true)return []
   for(const k of ['title','desc',...(group==='company'?['email','phone','addr']:group==='products'?['cat']:[])])
@@ -36,13 +37,18 @@ const data=groups.map(group=>{
 if(data[2].length!==1)throw Error('회사정보 확인 필요')
 if(!data[1].length)data[1].push({title:data[2][0].title,desc:data[2][0].desc,show:true})
 if(data[1].some(x=>!x.img))media('/uploads/images/hero.png')
-const script='const data='+JSON.stringify(data)+';\n'+read('src/site.js')
+const prefs=preferences(data,media)
+const script='const prefs='+JSON.stringify(prefs)+';\nconst data='+JSON.stringify(data)+';\n'+read('src/site.js')
 const template=read('src/template.html').split('<div id="app">')[0]
-const routes={'':'전자제어 시스템 개발 및 양산',about:'회사소개',products:'제품소개',projects:'기술 및 실적',services:'사업분야',support:'고객지원',admin:'홈페이지 관리'}
-function shell(page){return template.replace(/<title>.*?<\/title>/,'<title>'+routes[page]+' | 수만테크</title>')+'<body data-page="'+page+'">'}
+const routes=prefs.routes
+const escape=v=>v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function shell(page){
+ return template.replace(/<title>.*?<\/title>/,()=>'<title>'+escape(routes[page]+' | '+prefs.general.name)+'</title>')
+ .replaceAll('#155fe5',prefs.general.color).replaceAll('#125adb',prefs.general.color)
+ +'<body data-page="'+page+'">'
+}
 const renders={}
 for(const page of Object.keys(routes)){
- if(page==='admin')continue
  const nodes={},app={}
  vm.runInNewContext(script,{document:{body:{dataset:{page}},querySelector:s=>nodes[s]??={style:{}}},location:{search:''},URLSearchParams,app},{timeout:3000})
  let html=app.innerHTML
@@ -56,7 +62,6 @@ for(const [p,h] of Object.entries(renders))write(p?p+'/index.html':'index.html',
 for(const [p,b] of files)write(p,b)
 write('app.js',script)
 write('logo.webp',fs.readFileSync('src/logo.webp'))
-write('admin/index.html',shell('admin')+read('src/admin.html').replace('<!--practice-->','')+'</body></html>')
 write('.nojekyll','')
-if(process.env.CF_PAGES==='1')write('_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Cache-Control: no-cache\n/admin/*\n  X-Robots-Tag: noindex\n')
+if(process.env.CF_PAGES==='1')write('_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Cache-Control: no-cache\n')
 console.log('Built',Object.keys(routes).length,'pages,',data[0].length,'products')
